@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.sjprateek.caffeine-timer",
+  "name": "Caffeine Timer",
+  "version": "1.0.0",
+  "author": "sjprateek",
+  "license": "MIT",
+  "description": "Coffee-cup bar toggle that keeps the system awake, with an optional timer.",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "Widget.qml" },
+  "barWidget": {
+    "displayName": "Caffeine Timer",
+    "description": "Keep the system awake, indefinitely or for a set time",
+    "category": "System",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}

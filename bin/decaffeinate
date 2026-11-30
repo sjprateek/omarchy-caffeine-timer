@@ -1,0 +1,4 @@
+#!/bin/bash
+# Deadline goes first so the widget never sees an expired timer on a still-awake system.
+rm -f "$HOME/.local/state/omarchy/caffeine-until"
+omarchy-toggle-idle allow-idle >/dev/null

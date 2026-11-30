@@ -1,0 +1,24 @@
+#!/bin/bash
+# Usage: caffeinate [minutes]  (no argument = until decaffeinate)
+STATE="$HOME/.local/state/omarchy/caffeine-until"
+
+if [[ $# -gt 1 ]]; then
+  echo "Usage: caffeinate [minutes]" >&2
+  exit 1
+fi
+
+if [[ $# -eq 1 ]]; then
+  [[ $1 =~ ^[0-9]+$ ]] && ((10#$1 > 0)) || { echo "caffeinate: minutes must be a positive integer" >&2; exit 1; }
+  # Length check first: 10# arithmetic on a huge number would overflow.
+  [[ ${#1} -le 6 ]] && ((10#$1 <= 1440 * 7)) || { echo "caffeinate: minutes must be at most $((1440 * 7))" >&2; exit 1; }
+  minutes=$((10#$1))
+fi
+
+mkdir -p "$(dirname "$STATE")"
+# Stay-awake first, deadline second: the widget drops a deadline it sees while stay-awake is still off.
+omarchy-toggle-idle stay-awake >/dev/null || { echo "caffeinate: could not enable stay-awake" >&2; exit 1; }
+if [[ -n ${minutes:-} ]]; then
+  echo $(($(date +%s) + minutes * 60)) >"$STATE"
+else
+  rm -f "$STATE"
+fi

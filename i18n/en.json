@@ -1,0 +1,12 @@
+{
+  "tooltip.off": "Caffeine off",
+  "tooltip.on": "Caffeine on",
+  "tooltip.remaining": "Caffeine on, %1 left",
+  "menu.title": "Stay awake for",
+  "menu.m15": "15 minutes",
+  "menu.m30": "30 minutes",
+  "menu.h1": "1 hour",
+  "menu.h2": "2 hours",
+  "menu.indefinite": "Indefinitely",
+  "menu.off": "Decaffeinate"
+}
