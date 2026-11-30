@@ -2,6 +2,8 @@
 
 An Omarchy bar widget that keeps the system awake, indefinitely or for a set time. A coffee-cup icon shows the state; the tooltip shows the time left.
 
+![Caffeine Timer: off, on with countdown, and the right-click timer menu](preview.png)
+
 ## Install
 
 ```bash
